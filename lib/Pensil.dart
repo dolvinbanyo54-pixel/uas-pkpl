@@ -12,7 +12,7 @@ class Pensil extends StatelessWidget {
       content: Row(
         children: [
           AppSidebar(),
-          Expanded(child: Center(child: Text("Ini Halaman Pensil"))),
+          Expanded(child: Center(child: Text("Pensil saya harganya mahal"))),
         ],
       ),
     );

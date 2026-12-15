@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'Pensil.dart';
-import 'Penggaris.dart';
-import 'Ransel.dart';
-import 'Motor.dart';
 
 class AppSidebar extends StatelessWidget {
   const AppSidebar({super.key});
@@ -23,36 +20,6 @@ class AppSidebar extends StatelessWidget {
               );
             },
             child: Text("MENU PENSIL"),
-          ),
-
-          TextButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Motor()),
-              );
-            },
-            child: Text("MENU MOTOR"),
-          ),
-
-          TextButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Penggaris()),
-              );
-            },
-            child: Text("MENU PENGGARIS"),
-          ),
-
-          TextButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Ransel()),
-              );
-            },
-            child: Text("MENU RANSEL"),
           ),
         ],
       ),
