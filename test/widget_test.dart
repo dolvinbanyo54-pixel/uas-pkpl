@@ -1,30 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Widget test untuk alur navigasi Menu -> Alat -> Menu Pensil.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_application_6/main.dart';
+import 'package:flutter_application_6/HomePage.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Menu -> Alat -> Menu Pensil menampilkan halaman Pensil', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: HomePage()));
+    expect(find.text('Ini Halaman HomePage'), findsOneWidget);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Buka drawer (menu) lalu pilih ALAT.
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ALAT'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ini Halaman AlatPage'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Di halaman Alat, pilih MENU PENSIL pada sidebar.
+    await tester.tap(find.text('MENU PENSIL'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pensil saya harganya mahal'), findsOneWidget);
   });
 }
